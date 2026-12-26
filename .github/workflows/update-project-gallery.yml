@@ -1,0 +1,39 @@
+name: Update project gallery
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 9 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/build_projects.py'
+      - 'data/project-media.json'
+      - '.github/workflows/update-project-gallery.yml'
+permissions:
+  contents: write
+concurrency:
+  group: update-project-gallery
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout portfolio repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Discover repositories and project artwork
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/build_projects.py
+      - name: Commit refreshed manifest if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/projects.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: refresh portfolio project gallery"
+            git push
+          fi
