@@ -1,204 +1,189 @@
-/* Portfolio scripts: GitHub project listing + visitor counter */
-
+/* Portfolio gallery: build-time GitHub manifest, with public API fallback. */
+'use strict';
 const GITHUB_USERNAME = 'Ali-Razeghi';
-const PROJECT_CONTAINER_ID = 'github-projects';
-const PAGINATION_CONTAINER_ID = 'project-pagination';
-const PROJECTS_PER_PAGE = 10;
-const EXCLUDED_REPOS = ['Ali-Razeghi.github.io'];
-
+const PER_PAGE = 10;
+const EXCLUDED_REPOS = new Set(['ali-razeghi.github.io']);
 let allProjects = [];
 let currentPage = 1;
 
 const menuToggle = document.getElementById('menu-toggle');
 const navLinks = document.getElementById('nav-links');
-
-menuToggle.addEventListener('click', () => {
-  const isOpen = navLinks.classList.toggle('open');
-  menuToggle.setAttribute('aria-expanded', String(isOpen));
-  menuToggle.textContent = isOpen ? '×' : '☰';
-});
-
-navLinks.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
+if (menuToggle && navLinks) {
+  menuToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    menuToggle.textContent = isOpen ? '×' : '☰';
+  });
+  navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
     navLinks.classList.remove('open');
     menuToggle.setAttribute('aria-expanded', 'false');
     menuToggle.textContent = '☰';
-  });
-});
+  }));
+}
 
-function formatRepoName(name) {
+const IMAGE_FALLBACK = {
+  'astrotarget': 'astrotarget', 'exoplanet-radial-velocity-simulator': 'rv',
+  'exoplanet-transit-lab': 'transit', 'exoplanet-transit-trapezoid': 'trapezoid',
+  'exoplanet-radius-explorer': 'radius', 'exoplanet-aitoff-map': 'aitoff',
+  'exoplanets-hz-plot': 'hz', 'sdss-sql-analysis': 'sdss',
+  'globular-cluster-populations': 'cluster', 'galaxy-ml-case-study': 'galaxy',
+  'lightcurve-analyzer': 'variable', 'astropulse-analytics-api': 'api',
+  'marketpulse-analytics-api': 'market', 'daily-sales-briefing': 'dashboard',
+  'astronomy-articles': 'sky', 'flowpilot-landing': 'web',
+  'restaurant-website': 'web', 'real-estate': 'web',
+  'stellar-pulsation-pipeline': 'variable', 'lunar-hemisphere-analysis': 'lunar',
+  'protostellar-disc-stability-simulator': 'sky'
+};
+const VISUAL_RULES = [
+  ['lunar', /lunar|moon|crater/], ['variable', /cepheid|pulsat|variable|light.?curve|photometr/],
+  ['transit', /transit/], ['rv', /radial|velocity|kepler/],
+  ['galaxy', /galaxy|galaxies|morphology/], ['dashboard', /dashboard|analytics|report/],
+  ['web', /website|landing|html|css/], ['sky', /astro|star|space|planet/]
+];
+function kindFor(repo) {
+  const name = repo.name.toLowerCase();
+  if (IMAGE_FALLBACK[name]) return IMAGE_FALLBACK[name];
+  const haystack = [name, repo.description || '', ...(repo.topics || [])].join(' ').toLowerCase();
+  return VISUAL_RULES.find(([, rx]) => rx.test(haystack))?.[0] || 'sky';
+}
+function formatName(name) {
   return name.replace(/[-_]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
 }
-
 function formatDate(value) {
-  return new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: 'short', day: 'numeric' }).format(new Date(value));
+  const date = new Date(value);
+  return Number.isNaN(date.valueOf()) ? '' : new Intl.DateTimeFormat('en-CA', {
+    year: 'numeric', month: 'short', day: 'numeric'
+  }).format(date);
 }
-
-// Exact repo -> image mapping (project images are 800x450 = 16:9, matching the card's aspect-ratio).
-const REPO_VISUALS = {
-  'astrotarget': 'astrotarget',
-  'exoplanet-radial-velocity-simulator': 'rv',
-  'exoplanet-transit-lab': 'transit',
-  'exoplanet-transit-trapezoid': 'trapezoid',
-  'exoplanet-radius-explorer': 'radius',
-  'exoplanet-aitoff-map': 'aitoff',
-  'exoplanets-hz-plot': 'hz',
-  'sdss-sql-analysis': 'sdss',
-  'globular-cluster-populations': 'cluster',
-  'galaxy-ml-case-study': 'galaxy',
-  'lightcurve-analyzer': 'variable',
-  'astropulse-analytics-api': 'api',
-  'marketpulse-analytics-api': 'market',
-  'daily-sales-briefing': 'dashboard',
-  'astronomy-articles': 'sky',
-  'flowpilot-landing': 'web',
-  'restaurant-website': 'web',
-  'real-estate': 'web'
-};
-
-// Keyword fallback for repositories added later.
-const VISUAL_RULES = [
-  ['astrotarget', /astrotarget|\btess\b|\bmast\b/],
-  ['trapezoid',   /trapezoid/],
-  ['transit',     /transit/],
-  ['rv',          /\brv\b|radial|velocity|kepler|orbit|emcee/],
-  ['variable',    /variable|cepheid|pulsat|aavso|ogle|asas|fourier|light ?curve|photometr/],
-  ['cluster',     /globular|cluster|hubble/],
-  ['galaxy',      /galax|morpholog|classif|machine learning|deep learning|\bcnn\b/],
-  ['lunar',       /lunar|\bmoon\b|crater|selen/],
-  ['aitoff',      /aitoff|sky map/],
-  ['hz',          /habitable/],
-  ['radius',      /radius|valley/],
-  ['sdss',        /sdss|quasar/],
-  ['api',         /\bapi\b|fastapi|backend|jwt/],
-  ['pipeline',    /telegram|\bnews\b|\bbot\b|n8n|workflow|automat|smtp|e-?mail|pipeline|scrap/],
-  ['dashboard',   /report|kpi|dashboard|analytic|\bbi\b|\bpdf\b|pandas|visuali/],
-  ['web',         /website|landing|\bhtml\b|\bcss\b|ui\/ux/],
-  ['sky',         /star|sky|astro|gaia|nasa|space|planet|telescope|observ/]
-];
-const FALLBACK_VISUALS = ['sky', 'dashboard', 'pipeline'];
-
-function pickVisual(repo) {
-  const exact = REPO_VISUALS[repo.name.toLowerCase()];
-  if (exact) return exact;
-  const text = [repo.name, repo.description, ...(repo.topics || [])].join(' ').toLowerCase().replace(/[-_]+/g, ' ');
-  for (const [kind, rx] of VISUAL_RULES) if (rx.test(text)) return kind;
-  let h = 0;
-  for (const ch of repo.name) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  return FALLBACK_VISUALS[h % FALLBACK_VISUALS.length];
+function makeEl(tag, className, textContent) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (textContent !== undefined) el.textContent = textContent;
+  return el;
 }
-
+function mediaNode(repo, kind) {
+  const frame = makeEl('div', 'project-visual pv-' + kind);
+  frame.setAttribute('aria-label', `${formatName(repo.name)} project preview`);
+  const media = repo.media;
+  if (!media?.url || !/^https:\/\/(?:raw\.githubusercontent\.com|[\w.-]+\.github\.io)\//i.test(media.url)) {
+    return frame;
+  }
+  const img = makeEl('img', 'project-preview');
+  img.src = media.url;
+  img.alt = `${formatName(repo.name)} — ${media.alt || 'project output'}`;
+  img.loading = 'lazy';
+  img.decoding = 'async';
+  // Keep the existing project-specific preview if a remote resource disappears.
+  img.addEventListener('error', () => img.remove(), { once: true });
+  frame.appendChild(img);
+  if (media.type === 'gif') {
+    const pill = makeEl('span', 'media-label', 'GIF · Animated output');
+    frame.appendChild(pill);
+  }
+  return frame;
+}
 function createProjectCard(repo) {
-  const article = document.createElement('article');
-  article.className = 'card';
-
-  const visual = document.createElement('div');
-  const kind = pickVisual(repo);
-  article.dataset.kind = kind;
-  visual.className = 'project-visual pv-' + kind;
-  visual.setAttribute('aria-hidden', 'true');
-
-  const title = document.createElement('h3');
-  title.textContent = formatRepoName(repo.name);
-
-  const meta = document.createElement('div');
-  meta.className = 'repo-meta';
-  meta.textContent = `Updated ${formatDate(repo.pushed_at)}${repo.language ? ' · ' + repo.language : ''}`;
-
-  const description = document.createElement('p');
-  description.textContent = repo.description ||
-    'Public GitHub repository with source code, documentation, and technical portfolio material.';
-
-  const tags = document.createElement('div');
-  tags.className = 'tags';
-  (repo.topics && repo.topics.length ? repo.topics : [repo.language || 'GitHub']).slice(0, 5).forEach(topic => {
-    const tag = document.createElement('span');
-    tag.className = 'tag';
-    tag.textContent = topic;
-    tags.appendChild(tag);
+  const kind = kindFor(repo);
+  const card = makeEl('article', 'card');
+  card.dataset.kind = kind;
+  const title = makeEl('h3', '', formatName(repo.name));
+  const meta = makeEl('div', 'repo-meta', `Updated ${formatDate(repo.pushed_at)}${repo.language ? ' · ' + repo.language : ''}`);
+  const description = makeEl('p', '', repo.description || 'Public GitHub repository with source code and technical documentation.');
+  const tags = makeEl('div', 'tags');
+  (repo.topics?.length ? repo.topics : [repo.language || 'GitHub']).slice(0, 5).forEach(t => {
+    tags.appendChild(makeEl('span', 'tag', t));
   });
-
-  const link = document.createElement('a');
-  link.className = 'repo-link';
+  const link = makeEl('a', 'repo-link', 'View Repository →');
   link.href = repo.html_url;
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
-  link.textContent = 'View Repository →';
-
-  article.append(visual, title, meta, description, tags, link);
-  return article;
+  card.append(mediaNode(repo, kind), title, meta, description, tags, link);
+  return card;
 }
-
-function renderProjects(page) {
-  const container = document.getElementById(PROJECT_CONTAINER_ID);
-  const totalPages = Math.ceil(allProjects.length / PROJECTS_PER_PAGE);
-  currentPage = Math.min(Math.max(page, 1), totalPages || 1);
-  const start = (currentPage - 1) * PROJECTS_PER_PAGE;
-  container.innerHTML = '';
-  allProjects.slice(start, start + PROJECTS_PER_PAGE).forEach((repo, i) => container.appendChild(createProjectCard(repo)));
-  renderPagination();
-}
-
 function renderPagination() {
-  const pagination = document.getElementById(PAGINATION_CONTAINER_ID);
-  const totalPages = Math.ceil(allProjects.length / PROJECTS_PER_PAGE);
-  pagination.innerHTML = '';
-  if (totalPages <= 1) return;
-
-  for (let page = 1; page <= totalPages; page += 1) {
-    const button = document.createElement('button');
+  const pagination = document.getElementById('project-pagination');
+  if (!pagination) return;
+  pagination.replaceChildren();
+  const pages = Math.ceil(allProjects.length / PER_PAGE);
+  for (let page = 1; page <= pages && pages > 1; page++) {
+    const button = makeEl('button', `page-button${page === currentPage ? ' active' : ''}`, String(page));
     button.type = 'button';
-    button.className = page === currentPage ? 'page-button active' : 'page-button';
-    button.textContent = page;
     button.setAttribute('aria-label', `Show project page ${page}`);
     if (page === currentPage) button.setAttribute('aria-current', 'page');
     button.addEventListener('click', () => {
       renderProjects(page);
-      document.getElementById('projects').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
     });
-    pagination.appendChild(button);
+    pagination.append(button);
   }
 }
-
+function renderProjects(page) {
+  const container = document.getElementById('github-projects');
+  if (!container) return;
+  currentPage = Math.min(Math.max(1, page), Math.ceil(allProjects.length / PER_PAGE) || 1);
+  const start = (currentPage - 1) * PER_PAGE;
+  container.replaceChildren(...allProjects.slice(start, start + PER_PAGE).map(createProjectCard));
+  renderPagination();
+}
+async function loadPublicRepos() {
+  const repos = [];
+  for (let page = 1; page <= 10; page++) {
+    const response = await fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100&page=${page}&sort=pushed`, {
+      headers: { Accept: 'application/vnd.github+json' }
+    });
+    if (!response.ok) throw new Error(`GitHub API ${response.status}`);
+    const batch = await response.json();
+    repos.push(...batch);
+    if (batch.length < 100) break;
+  }
+  return repos;
+}
 async function loadGitHubProjects() {
-  const container = document.getElementById(PROJECT_CONTAINER_ID);
-  const pagination = document.getElementById(PAGINATION_CONTAINER_ID);
+  const container = document.getElementById('github-projects');
+  if (!container) return;
   try {
-    const response = await fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100&sort=updated`,
-      { headers: { Accept: 'application/vnd.github+json' } });
-    if (!response.ok) throw new Error(`GitHub API returned ${response.status}`);
-    const repos = await response.json();
-
-    allProjects = repos
-      .filter(r => !r.fork && !r.archived && !EXCLUDED_REPOS.includes(r.name))
-      .sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at));
-
-    if (!allProjects.length) {
-      container.innerHTML = '<p class="loading">No public repositories were found.</p>';
-      pagination.innerHTML = '';
+    // Scheduled GitHub Actions creates this file and avoids API calls for visitors.
+    const manifestResponse = await fetch('data/projects.json', { cache: 'no-cache' });
+    if (!manifestResponse.ok) throw new Error('No generated manifest yet');
+    const payload = await manifestResponse.json();
+    if (!Array.isArray(payload.projects)) throw new Error('Invalid manifest');
+    allProjects = payload.projects;
+  } catch (_) {
+    try {
+      // Safe fallback while setting up Actions, using curated image mappings.
+      const [repos, mappingResponse] = await Promise.all([
+        loadPublicRepos(), fetch('data/project-media.json')
+      ]);
+      const mapping = mappingResponse.ok ? await mappingResponse.json() : {};
+      allProjects = repos.map(repo => ({ ...repo, media: mapping[repo.name.toLowerCase()] || null }));
+    } catch (error) {
+      container.replaceChildren(makeEl('p', 'loading', 'Projects are temporarily unavailable. Please view my GitHub repositories.'));
+      console.error('Portfolio projects:', error);
       return;
     }
-    renderProjects(1);
-  } catch (error) {
-    container.innerHTML = '<p class="loading">Projects could not be loaded from GitHub right now. Please visit the GitHub profile link above.</p>';
-    pagination.innerHTML = '';
-    console.error('GitHub projects:', error);
   }
+  allProjects = allProjects.filter(repo => !repo.fork && !repo.archived && !repo.private &&
+    !EXCLUDED_REPOS.has(repo.name.toLowerCase()));
+  allProjects.sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at));
+  if (!allProjects.length) {
+    container.replaceChildren(makeEl('p', 'loading', 'No public projects found.'));
+    return;
+  }
+  renderProjects(1);
 }
-
 loadGitHubProjects();
 
-(async function () {
+(async function showVisitorCount() {
   const output = document.getElementById('visitor-count');
+  if (!output) return;
   try {
     const response = await fetch('https://alirazeghi.goatcounter.com/counter/TOTAL.json');
-    if (!response.ok) throw new Error('Counter request failed: ' + response.status);
+    if (!response.ok) throw new Error(`Visitor counter ${response.status}`);
     const data = await response.json();
     const value = data.count ?? data.count_unique ?? data.visits ?? data.value ?? data.total;
-    if (value === undefined || value === null) throw new Error('No counter value found in response');
-    output.textContent = String(value);
+    output.textContent = value == null ? '—' : String(value);
   } catch (error) {
     output.textContent = '—';
-    console.error('GoatCounter visitor count:', error);
+    console.warn('Visitor counter:', error);
   }
 })();
