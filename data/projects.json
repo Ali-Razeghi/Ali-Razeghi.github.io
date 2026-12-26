@@ -1,0 +1,469 @@
+{
+  "generated_at": "2026-12-26T01:20:49.077610+00:00",
+  "projects": [
+    {
+      "name": "protostellar-disc-stability-simulator",
+      "description": "An interactive Python toolkit for exploring gravitational instability in protostellar discs, Toomre Q, Monte Carlo sensitivity analysis, and reproducible numerical experiments in planet formation.",
+      "html_url": "https://github.com/Ali-Razeghi/protostellar-disc-stability-simulator",
+      "pushed_at": "2026-12-20T14:36:10Z",
+      "language": "Python",
+      "topics": [
+        "astronomy",
+        "computational-astrophysics",
+        "data-visualization",
+        "matplotlib",
+        "monte-carlo",
+        "numerical-methods",
+        "numpy",
+        "planet-formation",
+        "protostellar-discs",
+        "python",
+        "reproducible-research",
+        "streamlit"
+      ],
+      "fork": false,
+      "archived": false,
+      "private": false,
+      "media": {
+        "url": "https://raw.githubusercontent.com/Ali-Razeghi/protostellar-disc-stability-simulator/main/docs/experiment.png",
+        "type": "image",
+        "alt": "Scientific/project output",
+        "source_path": "docs/experiment.png"
+      }
+    },
+    {
+      "name": "stellar-pulsation-pipeline",
+      "description": "A Python pipeline for pulsating variable-star photometry: public data retrieval, period detection, Fourier analysis, Bayesian inference, and reproducible visualization.",
+      "html_url": "https://github.com/Ali-Razeghi/stellar-pulsation-pipeline",
+      "pushed_at": "2026-11-25T22:20:18Z",
+      "language": "Python",
+      "topics": [
+        "astronomy",
+        "bayesian-inference",
+        "fourier-analysis",
+        "python",
+        "scientific-computing",
+        "time-series",
+        "variable-stars"
+      ],
+      "fork": false,
+      "archived": false,
+      "private": false,
+      "media": {
+        "url": "https://raw.githubusercontent.com/Ali-Razeghi/stellar-pulsation-pipeline/main/assets/ogle_real_data_pipeline_output.gif",
+        "type": "gif",
+        "alt": "Scientific/project output",
+        "source_path": "assets/ogle_real_data_pipeline_output.gif"
+      }
+    },
+    {
+      "name": "lunar-hemisphere-analysis",
+      "description": "A reproducible Python analysis of the Moon's near-side/far-side asymmetry using NASA LOLA topography and the Robbins lunar crater database.",
+      "html_url": "https://github.com/Ali-Razeghi/lunar-hemisphere-analysis",
+      "pushed_at": "2026-10-21T16:19:29Z",
+      "language": "Python",
+      "topics": [
+        "astronomy",
+        "crater-analysis",
+        "data-analysis",
+        "lunar",
+        "moon",
+        "nasa-data",
+        "python",
+        "scientific-computing"
+      ],
+      "fork": false,
+      "archived": false,
+      "private": false,
+      "media": {
+        "url": "https://raw.githubusercontent.com/Ali-Razeghi/lunar-hemisphere-analysis/main/results/lunar_global_topography.png",
+        "type": "image",
+        "alt": "Scientific/project output",
+        "source_path": "results/lunar_global_topography.png"
+      }
+    },
+    {
+      "name": "astrotarget",
+      "description": "A research-oriented Python platform for reproducible exoplanet target intelligence using NASA Exoplanet Archive, Gaia DR3, and TESS data.",
+      "html_url": "https://github.com/Ali-Razeghi/astrotarget",
+      "pushed_at": "2026-09-26T16:26:02Z",
+      "language": "Python",
+      "topics": [
+        "astronomy",
+        "docker",
+        "exoplanets",
+        "fastapi",
+        "gaia",
+        "nasa",
+        "postgresql",
+        "python",
+        "redis",
+        "tess"
+      ],
+      "fork": false,
+      "archived": false,
+      "private": false,
+      "media": {
+        "url": "https://raw.githubusercontent.com/Ali-Razeghi/astrotarget/main/AstroTarget-README-Banner.png",
+        "type": "image",
+        "alt": "Scientific/project output",
+        "source_path": "AstroTarget-README-Banner.png"
+      }
+    },
+    {
+      "name": "exoplanet-radial-velocity-simulator",
+      "description": "A scientific Python simulator for exoplanet radial-velocity modeling, orbital dynamics, synthetic observations, parameter inference, and animated visualization.",
+      "html_url": "https://github.com/Ali-Razeghi/exoplanet-radial-velocity-simulator",
+      "pushed_at": "2026-08-22T20:48:00Z",
+      "language": "Python",
+      "topics": [
+        "astronomy",
+        "astropy",
+        "exoplanets",
+        "matplotlib",
+        "mcmc",
+        "orbital-mechanics",
+        "python",
+        "scientific-python",
+        "scipy",
+        "simulation"
+      ],
+      "fork": false,
+      "archived": false,
+      "private": false,
+      "media": {
+        "url": "https://raw.githubusercontent.com/Ali-Razeghi/exoplanet-radial-velocity-simulator/main/rv_dashboard_demo.gif",
+        "type": "gif",
+        "alt": "Scientific/project output",
+        "source_path": "rv_dashboard_demo.gif"
+      }
+    },
+    {
+      "name": "exoplanet-transit-lab",
+      "description": "Interactive Python toolkit for simulating, visualizing, and fitting exoplanet transit light curves with NASA Exoplanet Archive integration.",
+      "html_url": "https://github.com/Ali-Razeghi/exoplanet-transit-lab",
+      "pushed_at": "2026-08-15T20:07:06Z",
+      "language": "Python",
+      "topics": [
+        "batman",
+        "data-analysis",
+        "exoplanet-transits",
+        "light-curves",
+        "matplotlib",
+        "nasa",
+        "numpy",
+        "pytest",
+        "python",
+        "scipy"
+      ],
+      "fork": false,
+      "archived": false,
+      "private": false,
+      "media": {
+        "url": "https://raw.githubusercontent.com/Ali-Razeghi/exoplanet-transit-lab/main/assets/transit_demo.gif",
+        "type": "gif",
+        "alt": "Scientific/project output",
+        "source_path": "assets/transit_demo.gif"
+      }
+    },
+    {
+      "name": "astropulse-analytics-api",
+      "description": "Production-style astronomy analytics backend using FastAPI, PostgreSQL, NASA data services, JWT, pandas, Docker and automated tests.",
+      "html_url": "https://github.com/Ali-Razeghi/astropulse-analytics-api",
+      "pushed_at": "2026-08-06T21:49:38Z",
+      "language": "Python",
+      "topics": [
+        "astronomy",
+        "asyncio",
+        "backend",
+        "data-engineering",
+        "docker",
+        "exoplanets",
+        "fastapi",
+        "github-actions",
+        "jwt",
+        "nasa",
+        "open-source",
+        "pandas",
+        "portfolio-project",
+        "postgresql",
+        "pytest",
+        "python",
+        "rest-api",
+        "sqlalchemy"
+      ],
+      "fork": false,
+      "archived": false,
+      "private": false,
+      "media": {
+        "url": "https://raw.githubusercontent.com/Ali-Razeghi/astropulse-analytics-api/main/docs/linkedin/01_astropulse_api_overview.png",
+        "type": "image",
+        "alt": "Scientific/project output",
+        "source_path": "docs/linkedin/01_astropulse_api_overview.png"
+      }
+    },
+    {
+      "name": "marketpulse-analytics-api",
+      "description": "A multi-source analytics backend built with Python, FastAPI, PostgreSQL, JWT authentication, pandas, Docker and automated tests.",
+      "html_url": "https://github.com/Ali-Razeghi/marketpulse-analytics-api",
+      "pushed_at": "2026-07-30T17:32:29Z",
+      "language": "Python",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "private": false,
+      "media": {
+        "url": "https://raw.githubusercontent.com/Ali-Razeghi/marketpulse-analytics-api/main/docs/linkedin/01_project_overview.png",
+        "type": "image",
+        "alt": "Scientific/project output",
+        "source_path": "docs/linkedin/01_project_overview.png"
+      }
+    },
+    {
+      "name": "exoplanet-radius-explorer",
+      "description": "Reproducible Python and Streamlit analysis of exoplanet radius, stellar age, orbital period, data provenance, selection effects, and the radius valley.",
+      "html_url": "https://github.com/Ali-Razeghi/exoplanet-radius-explorer",
+      "pushed_at": "2026-07-21T00:45:38Z",
+      "language": "Python",
+      "topics": [
+        "astronomy",
+        "data-science",
+        "data-visualization",
+        "exoplanets",
+        "nasa-exoplanet-archive",
+        "open-science",
+        "python",
+        "scientific-computing",
+        "streamlit"
+      ],
+      "fork": false,
+      "archived": false,
+      "private": false,
+      "media": {
+        "url": "https://raw.githubusercontent.com/Ali-Razeghi/exoplanet-radius-explorer/main/figures/valley_sharpening.png",
+        "type": "image",
+        "alt": "Scientific/project output",
+        "source_path": "figures/valley_sharpening.png"
+      }
+    },
+    {
+      "name": "exoplanet-transit-trapezoid",
+      "description": "Educational Python toolkit: builds an analytic trapezoid transit model and overlays it on real TESS/Kepler photometry folded on a planet's published ephemeris.",
+      "html_url": "https://github.com/Ali-Razeghi/exoplanet-transit-trapezoid",
+      "pushed_at": "2026-07-16T01:00:33Z",
+      "language": "Python",
+      "topics": [
+        "astronomy",
+        "astrophysics",
+        "data-visualization",
+        "exoplanet",
+        "kepler",
+        "lightkurve",
+        "matplotlib",
+        "numpy",
+        "python",
+        "transit-photometry"
+      ],
+      "fork": false,
+      "archived": false,
+      "private": false,
+      "media": {
+        "url": "https://raw.githubusercontent.com/Ali-Razeghi/exoplanet-transit-trapezoid/main/assets/trappist1e_transit_curve_demo.png",
+        "type": "image",
+        "alt": "Scientific/project output",
+        "source_path": "assets/trappist1e_transit_curve_demo.png"
+      }
+    },
+    {
+      "name": "sdss-sql-analysis",
+      "description": "Querying real SDSS DR19 data with SQL and analysing star, galaxy, and quasar separation in Python.",
+      "html_url": "https://github.com/Ali-Razeghi/sdss-sql-analysis",
+      "pushed_at": "2026-07-03T11:43:26Z",
+      "language": "Python",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "private": false,
+      "media": {
+        "url": "https://raw.githubusercontent.com/Ali-Razeghi/sdss-sql-analysis/main/figures/sky_distribution.png",
+        "type": "image",
+        "alt": "Scientific/project output",
+        "source_path": "figures/sky_distribution.png"
+      }
+    },
+    {
+      "name": "globular-cluster-populations",
+      "description": "Detecting multiple stellar populations in globular cluster NGC 6752 from real Hubble (HUGS) photometry using an unsupervised ML workflow.",
+      "html_url": "https://github.com/Ali-Razeghi/globular-cluster-populations",
+      "pushed_at": "2026-06-16T17:07:40Z",
+      "language": "Python",
+      "topics": [
+        "astronomy",
+        "astrophysics",
+        "globular-clusters",
+        "hubble",
+        "machine-learning",
+        "python"
+      ],
+      "fork": false,
+      "archived": false,
+      "private": false,
+      "media": {
+        "url": "https://raw.githubusercontent.com/Ali-Razeghi/globular-cluster-populations/main/figures/ngc6752_combined.png",
+        "type": "image",
+        "alt": "Scientific/project output",
+        "source_path": "figures/ngc6752_combined.png"
+      }
+    },
+    {
+      "name": "galaxy-ml-case-study",
+      "description": "Reproducible end-to-end ML pipeline for galaxy morphology classification - companion code to a review article on ML in modern astronomy",
+      "html_url": "https://github.com/Ali-Razeghi/galaxy-ml-case-study",
+      "pushed_at": "2026-04-28T03:55:18Z",
+      "language": "Jupyter Notebook",
+      "topics": [
+        "astroinformatics",
+        "astronomy",
+        "cnn",
+        "deep-learning",
+        "galaxy-classification",
+        "machine-learning",
+        "python",
+        "pytorch",
+        "reproducible-research",
+        "scikit-learn"
+      ],
+      "fork": false,
+      "archived": false,
+      "private": false,
+      "media": {
+        "url": "https://raw.githubusercontent.com/Ali-Razeghi/galaxy-ml-case-study/main/figures/fig_predictions.png",
+        "type": "image",
+        "alt": "Scientific/project output",
+        "source_path": "figures/fig_predictions.png"
+      }
+    },
+    {
+      "name": "daily-sales-briefing",
+      "description": "Community Edition - Automated daily sales reports for small businesses (Python + pandas + PDF). Pro Edition with POS integrations, forecasting, and multi-location support available for commercial use.",
+      "html_url": "https://github.com/Ali-Razeghi/daily-sales-briefing",
+      "pushed_at": "2026-04-23T02:57:40Z",
+      "language": "Python",
+      "topics": [
+        "automation",
+        "business-intelligence",
+        "community-edition",
+        "data-analysis",
+        "matplotlib",
+        "pandas",
+        "pdf-generation",
+        "python",
+        "reporting",
+        "small-business"
+      ],
+      "fork": false,
+      "archived": false,
+      "private": false,
+      "media": {
+        "url": "https://raw.githubusercontent.com/Ali-Razeghi/daily-sales-briefing/main/sample_report_page1.jpg",
+        "type": "image",
+        "alt": "Scientific/project output",
+        "source_path": "sample_report_page1.jpg"
+      }
+    },
+    {
+      "name": "lightcurve-analyzer",
+      "description": "Variable star light-curve analyzer with automated period detection and HTML reports",
+      "html_url": "https://github.com/Ali-Razeghi/lightcurve-analyzer",
+      "pushed_at": "2026-04-18T04:57:52Z",
+      "language": "Python",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "private": false,
+      "media": {
+        "url": "https://raw.githubusercontent.com/Ali-Razeghi/lightcurve-analyzer/main/fig_phase_folded.png",
+        "type": "image",
+        "alt": "Scientific/project output",
+        "source_path": "fig_phase_folded.png"
+      }
+    },
+    {
+      "name": "flowpilot-landing",
+      "description": "Modern SaaS landing page with interactive UI and JSON-powered dashboard",
+      "html_url": "https://github.com/Ali-Razeghi/flowpilot-landing",
+      "pushed_at": "2026-04-10T17:29:07Z",
+      "language": "CSS",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "private": false,
+      "media": null
+    },
+    {
+      "name": "Restaurant-website",
+      "description": "A premium restaurant website portfolio project built with HTML, CSS, and JavaScript.",
+      "html_url": "https://github.com/Ali-Razeghi/Restaurant-website",
+      "pushed_at": "2026-04-09T06:22:57Z",
+      "language": "HTML",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "private": false,
+      "media": null
+    },
+    {
+      "name": "Real-Estate",
+      "description": "A modern and responsive real estate website featuring property listings, search functionality, and professional UI/UX design.",
+      "html_url": "https://github.com/Ali-Razeghi/Real-Estate",
+      "pushed_at": "2026-04-09T06:13:13Z",
+      "language": "HTML",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "private": false,
+      "media": null
+    },
+    {
+      "name": "exoplanet-aitoff-map",
+      "description": "A Python project that visualizes NASA exoplanet data on an Aitoff sky map.",
+      "html_url": "https://github.com/Ali-Razeghi/exoplanet-aitoff-map",
+      "pushed_at": "2026-03-30T04:59:34Z",
+      "language": "Python",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "private": false,
+      "media": {
+        "url": "https://raw.githubusercontent.com/Ali-Razeghi/exoplanet-aitoff-map/main/exoplanets_aitoff_all.jpg",
+        "type": "image",
+        "alt": "Scientific/project output",
+        "source_path": "exoplanets_aitoff_all.jpg"
+      }
+    },
+    {
+      "name": "astronomy-articles",
+      "description": "Published astronomy articles by Ali Razeghi",
+      "html_url": "https://github.com/Ali-Razeghi/astronomy-articles",
+      "pushed_at": "2025-09-23T02:11:05Z",
+      "language": null,
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "private": false,
+      "media": null
+    },
+    {
+      "name": "exoplanets-hz-plot",
+      "description": "Python script to download NASA exoplanet data and plot small planets in a simple habitable zone.",
+      "html_url": "https://github.com/Ali-Razeghi/exoplanets-hz-plot",
+      "pushed_at": "2025-08-11T01:07:06Z",
+      "language": "Python",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "private": false,
+      "media": null
+    }
+  ]
+}
