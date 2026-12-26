@@ -1,0 +1,98 @@
+{
+  "protostellar-disc-stability-simulator": {
+    "source_path": "docs/experiment.png",
+    "url": "https://raw.githubusercontent.com/Ali-Razeghi/protostellar-disc-stability-simulator/main/docs/experiment.png",
+    "type": "image",
+    "alt": "Real output or illustration from the project repository"
+  },
+  "stellar-pulsation-pipeline": {
+    "source_path": "assets/ogle_real_data_pipeline_output.gif",
+    "url": "https://raw.githubusercontent.com/Ali-Razeghi/stellar-pulsation-pipeline/main/assets/ogle_real_data_pipeline_output.gif",
+    "type": "gif",
+    "alt": "Real output or illustration from the project repository"
+  },
+  "lunar-hemisphere-analysis": {
+    "source_path": "results/lunar_global_topography.png",
+    "url": "https://raw.githubusercontent.com/Ali-Razeghi/lunar-hemisphere-analysis/main/results/lunar_global_topography.png",
+    "type": "image",
+    "alt": "Real output or illustration from the project repository"
+  },
+  "astrotarget": {
+    "source_path": "AstroTarget-README-Banner.png",
+    "url": "https://raw.githubusercontent.com/Ali-Razeghi/astrotarget/main/AstroTarget-README-Banner.png",
+    "type": "image",
+    "alt": "Real output or illustration from the project repository"
+  },
+  "exoplanet-radial-velocity-simulator": {
+    "source_path": "rv_dashboard_demo.gif",
+    "url": "https://raw.githubusercontent.com/Ali-Razeghi/exoplanet-radial-velocity-simulator/main/rv_dashboard_demo.gif",
+    "type": "gif",
+    "alt": "Real output or illustration from the project repository"
+  },
+  "exoplanet-transit-lab": {
+    "source_path": "assets/transit_demo.gif",
+    "url": "https://raw.githubusercontent.com/Ali-Razeghi/exoplanet-transit-lab/main/assets/transit_demo.gif",
+    "type": "gif",
+    "alt": "Real output or illustration from the project repository"
+  },
+  "exoplanet-transit-trapezoid": {
+    "source_path": "assets/trappist1e_transit_curve_demo.png",
+    "url": "https://raw.githubusercontent.com/Ali-Razeghi/exoplanet-transit-trapezoid/main/assets/trappist1e_transit_curve_demo.png",
+    "type": "image",
+    "alt": "Real output or illustration from the project repository"
+  },
+  "exoplanet-radius-explorer": {
+    "source_path": "figures/valley_sharpening.png",
+    "url": "https://raw.githubusercontent.com/Ali-Razeghi/exoplanet-radius-explorer/main/figures/valley_sharpening.png",
+    "type": "image",
+    "alt": "Real output or illustration from the project repository"
+  },
+  "exoplanet-aitoff-map": {
+    "source_path": "exoplanets_aitoff_all.jpg",
+    "url": "https://raw.githubusercontent.com/Ali-Razeghi/exoplanet-aitoff-map/main/exoplanets_aitoff_all.jpg",
+    "type": "image",
+    "alt": "Real output or illustration from the project repository"
+  },
+  "sdss-sql-analysis": {
+    "source_path": "figures/sky_distribution.png",
+    "url": "https://raw.githubusercontent.com/Ali-Razeghi/sdss-sql-analysis/main/figures/sky_distribution.png",
+    "type": "image",
+    "alt": "Real output or illustration from the project repository"
+  },
+  "globular-cluster-populations": {
+    "source_path": "figures/ngc6752_combined.png",
+    "url": "https://raw.githubusercontent.com/Ali-Razeghi/globular-cluster-populations/main/figures/ngc6752_combined.png",
+    "type": "image",
+    "alt": "Real output or illustration from the project repository"
+  },
+  "galaxy-ml-case-study": {
+    "source_path": "figures/fig_predictions.png",
+    "url": "https://raw.githubusercontent.com/Ali-Razeghi/galaxy-ml-case-study/main/figures/fig_predictions.png",
+    "type": "image",
+    "alt": "Real output or illustration from the project repository"
+  },
+  "lightcurve-analyzer": {
+    "source_path": "fig_phase_folded.png",
+    "url": "https://raw.githubusercontent.com/Ali-Razeghi/lightcurve-analyzer/main/fig_phase_folded.png",
+    "type": "image",
+    "alt": "Real output or illustration from the project repository"
+  },
+  "astropulse-analytics-api": {
+    "source_path": "docs/linkedin/01_astropulse_api_overview.png",
+    "url": "https://raw.githubusercontent.com/Ali-Razeghi/astropulse-analytics-api/main/docs/linkedin/01_astropulse_api_overview.png",
+    "type": "image",
+    "alt": "Real output or illustration from the project repository"
+  },
+  "marketpulse-analytics-api": {
+    "source_path": "docs/linkedin/01_project_overview.png",
+    "url": "https://raw.githubusercontent.com/Ali-Razeghi/marketpulse-analytics-api/main/docs/linkedin/01_project_overview.png",
+    "type": "image",
+    "alt": "Real output or illustration from the project repository"
+  },
+  "daily-sales-briefing": {
+    "source_path": "sample_report_page1.jpg",
+    "url": "https://raw.githubusercontent.com/Ali-Razeghi/daily-sales-briefing/main/sample_report_page1.jpg",
+    "type": "image",
+    "alt": "Real output or illustration from the project repository"
+  }
+}
